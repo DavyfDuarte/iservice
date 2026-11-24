@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ISERVICE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ÍCONES: desenhos SVG guardados uma vez só e reutilizados com <use href="#nome"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-assistencia" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="22" cy="26" r="7"/><path d="M22 10v5M22 37v5M6 26h5M33 26h5M11 15l3.5 3.5M29.5 33.5 33 37M11 37l3.5-3.5M29.5 18.5 33 15"/><circle cx="37" cy="12" r="4"/></g></symbol>
+    <symbol id="i-aulas" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8h16v10a8 8 0 0 1-16 0zM16 12H8c0 6 3 9 8 9M32 12h8c0 6-3 9-8 9M24 26v10M16 40h16"/></g></symbol>
+    <symbol id="i-autos" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 31v-9l5-9h24l5 9v9zM5 22h34"/><circle cx="14" cy="33" r="3.5"/><circle cx="34" cy="33" r="3.5"/></g></symbol>
+    <symbol id="i-consultoria" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 9h34v22H21l-9 9v-9H7z"/><path d="M14 17h20M14 23h12"/></g></symbol>
+    <symbol id="i-design" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="8" width="38" height="26" rx="2"/><path d="M18 41h12M24 34v7M19 16l-5 7 5 7M29 16l5 7-5 7"/></g></symbol>
+    <symbol id="i-eventos" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 9h11l-2 14a3.5 3.5 0 0 1-7 0zM27 9h11l-2 14a3.5 3.5 0 0 1-7 0zM15.5 27v13M32.5 27v13M11 40h9M28 40h9"/></g></symbol>
+    <symbol id="i-moda" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M17 7 5 14l4 8 5-3v22h20V19l5 3 4-8-12-7a7 7 0 0 1-14 0z"/></g></symbol>
+    <symbol id="i-reformas" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 41 27 21M25 9l14 14-6 6-14-14z"/></g></symbol>
+    <symbol id="i-saude" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41C10 31 6 23 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 6-4 14-18 24z"/><path d="M12 25h7l3-6 4 10 3-4h5"/></g></symbol>
+    <symbol id="i-domesticos" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 24 24 8l19 16M11 20v21h26V20M20 41V29h8v12"/></g></symbol>
+    <symbol id="i-preco" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#FFD83A"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5l5.5 12 13 1.5-9.7 9 2.7 13L24 33.5 12.5 40.5l2.7-13-9.7-9 13-1.5z"/></g></symbol>
+    <symbol id="p-pedido" viewBox="0 0 64 64"><circle cx="42" cy="40" r="16" fill="#FFD83A" opacity=".9"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="10" width="42" height="32" rx="3"/><path d="M15 19h28M15 26h20M15 33h12M38 36l16 6-7 3-3 7z"/></g></symbol>
+    <symbol id="p-orcamento" viewBox="0 0 64 64"><circle cx="42" cy="40" r="16" fill="#FFD83A" opacity=".9"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="8" width="26" height="38" rx="3"/><circle cx="33" cy="23" r="6"/><path d="M23 42c1-8 19-8 20 0M12 14l5 28M54 14l-5 28"/></g></symbol>
+    <symbol id="p-escolha" viewBox="0 0 64 64"><circle cx="42" cy="40" r="16" fill="#FFD83A" opacity=".9"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="28" width="10" height="24" rx="2"/><path d="M18 31l10-19c5 0 6 4 5 8l-2 8h16a4 4 0 0 1 4 5l-3 15a5 5 0 0 1-5 4H18"/></g></symbol>
+  </svg>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header>
+    <!-- Faixa superior com as duas abas de modo -->
+    <div class="top">
+      <span class="mini">ISERVICE</span>
+      <div class="modes">
+        <button id="modo-todos" onclick="mudarModo('todos')">Orçamentos com profissionais</button>
+        <button id="modo-fixo" onclick="mudarModo('fixo')">Serviços com preço fechado</button>
+      </div>
+    </div>
+    <!-- Logotipo e menu principal -->
+    <div class="bar">
+      <a class="logo" href="#" onclick="voltarInicio(); return false"><span>ISERVICE</span></a>
+      <nav aria-label="Principal">
+        <button data-pagina="profissional" onclick="mostrarPagina('profissional')">Seja um profissional</button>
+        <button onclick="irParaComo()">Como funciona?</button>
+        <button data-pagina="pedidos" onclick="mostrarPagina('pedidos')">Pedidos<span id="qtd-pedidos"></span></button>
+        <button data-pagina="contato" onclick="mostrarPagina('contato')">Contato</button>
+        <button data-pagina="acessibilidade" onclick="mostrarPagina('acessibilidade')">Acessibilidade</button>
+        <button onclick="alternarTema()" aria-label="Alternar modo claro e escuro">Tema</button>
+        <button data-pagina="login" onclick="mostrarPagina('login')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+          <span id="nome-entrar">Entrar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===== BARRA DE CATEGORIAS (aparece em todas as páginas) ===== -->
+    <div class="catw" onmouseleave="fecharMenu()">
+      <div class="cats" role="group" aria-label="Categorias">
+        <button class="cat" data-c="Assistência técnica" onmouseover="abrirMenu('Assistência técnica')" onclick="clicarCategoria('Assistência técnica')"><svg width="44" height="44" aria-hidden="true"><use href="#i-assistencia"/></svg><span>Assistência técnica</span></button>
+        <button class="cat" data-c="Aulas" onmouseover="abrirMenu('Aulas')" onclick="clicarCategoria('Aulas')"><svg width="44" height="44" aria-hidden="true"><use href="#i-aulas"/></svg><span>Aulas</span></button>
+        <button class="cat" data-c="Autos" onmouseover="abrirMenu('Autos')" onclick="clicarCategoria('Autos')"><svg width="44" height="44" aria-hidden="true"><use href="#i-autos"/></svg><span>Autos</span></button>
+        <button class="cat" data-c="Consultoria" onmouseover="abrirMenu('Consultoria')" onclick="clicarCategoria('Consultoria')"><svg width="44" height="44" aria-hidden="true"><use href="#i-consultoria"/></svg><span>Consultoria</span></button>
+        <button class="cat" data-c="Design e Tecnologia" onmouseover="abrirMenu('Design e Tecnologia')" onclick="clicarCategoria('Design e Tecnologia')"><svg width="44" height="44" aria-hidden="true"><use href="#i-design"/></svg><span>Design e Tecnologia</span></button>
+        <button class="cat" data-c="Eventos" onmouseover="abrirMenu('Eventos')" onclick="clicarCategoria('Eventos')"><svg width="44" height="44" aria-hidden="true"><use href="#i-eventos"/></svg><span>Eventos</span></button>
+        <button class="cat" data-c="Moda e beleza" onmouseover="abrirMenu('Moda e beleza')" onclick="clicarCategoria('Moda e beleza')"><svg width="44" height="44" aria-hidden="true"><use href="#i-moda"/></svg><span>Moda e beleza</span></button>
+        <button class="cat" data-c="Reformas e reparos" onmouseover="abrirMenu('Reformas e reparos')" onclick="clicarCategoria('Reformas e reparos')"><svg width="44" height="44" aria-hidden="true"><use href="#i-reformas"/></svg><span>Reformas e reparos</span></button>
+        <button class="cat" data-c="Saúde" onmouseover="abrirMenu('Saúde')" onclick="clicarCategoria('Saúde')"><svg width="44" height="44" aria-hidden="true"><use href="#i-saude"/></svg><span>Saúde</span></button>
+        <button class="cat" data-c="Serviços Domésticos" onmouseover="abrirMenu('Serviços Domésticos')" onclick="clicarCategoria('Serviços Domésticos')"><svg width="44" height="44" aria-hidden="true"><use href="#i-domesticos"/></svg><span>Serviços Domésticos</span></button>
+        <button class="cat" data-c="Preço fechado" onmouseover="fecharMenu()" onclick="escolherPrecoFechado()"><svg width="44" height="44" aria-hidden="true"><use href="#i-preco"/></svg><span>Preço fechado</span></button>
+      </div>
+      <!-- O JavaScript preenche este espaço com as subcategorias -->
+      <div id="mega" class="mega"></div>
+    </div>
+
+    <button class="back" id="btn-voltar" onclick="voltarInicio()" hidden>← Voltar para a página inicial</button>
+
+    <!-- ===== PÁGINA: INÍCIO ===== -->
+    <section class="pagina" id="pagina-inicio">
+      <section class="hero">
+        <div>
+          <h1>Todo tipo de serviço em um só lugar.</h1>
+          <p class="lead">Encontre profissionais e contrate serviços para tudo o que precisar.</p>
+        </div>
+        <div class="art">
+          <!-- se a imagem não existir, ela some em vez de mostrar ícone quebrado -->
+          <img src="img/eletricista.png" alt="" onerror="this.style.display = 'none'" style="display:block;width:100%;height:auto">
+        </div>
+      </section>
+
+      <!-- Busca grande -->
+      <div class="sbox">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color:var(--brand);flex:none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-5.2-5.2"/></svg>
+        <input id="busca-inicio" list="lista-nomes" style="flex:1" placeholder="O que você precisa?" aria-label="O que você precisa?" onkeydown="if (event.key === 'Enter') buscarDaHome()">
+        <button class="x" aria-label="Limpar busca" onclick="document.getElementById('busca-inicio').value = ''">✕</button>
+        <button class="btn" onclick="buscarDaHome()">Buscar</button>
+      </div>
+      <datalist id="lista-nomes"></datalist>
+
+      <!-- Buscas populares -->
+      <div class="pops">
+        <b>Populares:</b>
+        <button onclick="buscarPopular('Diarista')">Diarista</button>
+        <button onclick="buscarPopular('Eletricista')">Eletricista</button>
+        <button onclick="buscarPopular('Pintor')">Pintor</button>
+        <button onclick="buscarPopular('Encanador')">Encanador</button>
+        <button onclick="buscarPopular('Montador')">Montador</button>
+      </div>
+
+      <!-- Carrossel de destaques: só o slide com a classe "ativo" aparece -->
+      <section class="car" aria-roledescription="carrossel" aria-label="Destaques">
+        <div class="slide ativo" style="background:#FFE164">
+          <div><h3>Eletricista em minutos</h3><p>Reparos e instalações com profissional avaliado.</p></div>
+          <svg aria-hidden="true"><use href="#i-reformas"/></svg>
+        </div>
+        <div class="slide" style="background:#DCE8FF">
+          <div><h3>Casa limpa, sem estresse</h3><p>Diaristas com preço combinado antes.</p></div>
+          <svg aria-hidden="true"><use href="#i-domesticos"/></svg>
+        </div>
+        <div class="slide" style="background:#FFF1A8">
+          <div><h3>Preço claro antes de contratar</h3><p>Veja o total antes de confirmar.</p></div>
+          <svg aria-hidden="true"><use href="#i-preco"/></svg>
+        </div>
+        <div class="cc">
+          <button class="btn sm alt" onclick="moverSlide(-1)" aria-label="Slide anterior">‹</button>
+          <span id="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></span>
+          <button class="btn sm alt" onclick="moverSlide(1)" aria-label="Próximo slide">›</button>
+          <button class="btn sm alt" id="btn-pausar" onclick="pausarSlide()">⏸ Pausar</button>
+        </div>
+      </section>
+
+      <!-- O que é o ISERVICE -->
+      <section class="about" id="como">
+        <h2>O que é o ISERVICE?</h2>
+        <p class="lead">O ISERVICE conecta profissionais a pessoas que precisam de um serviço, com qualidade, facilidade e rapidez, para todo tipo de necessidade.</p>
+        <div class="steps">
+          <div class="step"><svg width="84" height="84" aria-hidden="true"><use href="#p-pedido"/></svg><h3>Faça o seu pedido</h3><p>Descreva o que você precisa. Leva poucos minutos.</p></div>
+          <div class="step"><svg width="84" height="84" aria-hidden="true"><use href="#p-orcamento"/></svg><h3>Receba propostas de profissionais</h3><p>Profissionais avaliados mostram preço e disponibilidade para você.</p></div>
+          <div class="step"><svg width="84" height="84" aria-hidden="true"><use href="#p-escolha"/></svg><h3>Escolha o melhor</h3><p>Compare perfis e preços e combine direto com o profissional.</p></div>
+        </div>
+      </section>
+
+      <!-- Pedidos mais frequentes (exemplos) -->
+      <section class="freq" aria-label="Pedidos mais frequentes">
+        <h2>Pedidos mais frequentes</h2>
+        <p class="sub">Alguns dos serviços mais contratados no ISERVICE.</p>
+        <div class="frw">
+          <button class="arw" onclick="rolarPedidos(-1)" aria-label="Pedidos anteriores">‹</button>
+          <div class="rqs" id="rqs" tabindex="0">
+            <article class="rq"><svg aria-hidden="true"><use href="#i-saude"/></svg><span class="rc">Saúde</span><h3>Psicólogo</h3><p class="meta">Avaliação do cliente</p><div class="rr"><b>4,7</b><span class="stars" style="--p:94%" role="img" aria-label="Nota 4,7 de 5">★★★★★</span></div><p class="meta">28 de fevereiro de 2026</p></article>
+            <article class="rq"><svg aria-hidden="true"><use href="#i-aulas"/></svg><span class="rc">Aulas</span><h3>Aula de Português</h3><p class="meta">Avaliação do cliente</p><div class="rr"><b>4,8</b><span class="stars" style="--p:96%" role="img" aria-label="Nota 4,8 de 5">★★★★★</span></div><p class="meta">14 de janeiro de 2026</p></article>
+            <article class="rq"><svg aria-hidden="true"><use href="#i-consultoria"/></svg><span class="rc">Consultoria</span><h3>Consultoria Jurídica</h3><p class="meta">Avaliação do cliente</p><div class="rr"><b>4,7</b><span class="stars" style="--p:94%" role="img" aria-label="Nota 4,7 de 5">★★★★★</span></div><p class="meta">14 de junho de 2026</p></article>
+            <article class="rq"><svg aria-hidden="true"><use href="#i-reformas"/></svg><span class="rc">Reformas e reparos</span><h3>Troca de chuveiro</h3><p class="meta">Avaliação do cliente</p><div class="rr"><b>4,9</b><span class="stars" style="--p:98%" role="img" aria-label="Nota 4,9 de 5">★★★★★</span></div><p class="meta">3 de setembro de 2026</p></article>
+            <article class="rq"><svg aria-hidden="true"><use href="#i-domesticos"/></svg><span class="rc">Serviços Domésticos</span><h3>Diarista</h3><p class="meta">Avaliação do cliente</p><div class="rr"><b>5,0</b><span class="stars" style="--p:100%" role="img" aria-label="Nota 5,0 de 5">★★★★★</span></div><p class="meta">19 de outubro de 2026</p></article>
+            <article class="rq"><svg aria-hidden="true"><use href="#i-assistencia"/></svg><span class="rc">Assistência técnica</span><h3>Conserto de notebook</h3><p class="meta">Avaliação do cliente</p><div class="rr"><b>4,6</b><span class="stars" style="--p:92%" role="img" aria-label="Nota 4,6 de 5">★★★★★</span></div><p class="meta">2 de novembro de 2026</p></article>
+          </div>
+          <button class="arw" onclick="rolarPedidos(1)" aria-label="Próximos pedidos">›</button>
+        </div>
+      </section>
+
+      <h2>Mais bem avaliados</h2>
+      <div class="list" id="lista-destaque"></div>
+    </section>
+
+    <!-- ===== PÁGINA: BUSCAR PROFISSIONAIS ===== -->
+    <section class="pagina" id="pagina-busca" hidden>
+      <h1>Profissionais</h1>
+      <div class="search">
+        <input id="busca-lista" list="lista-nomes" placeholder="Buscar por nome, serviço ou bairro" aria-label="Buscar" autocomplete="off" oninput="aoDigitar()">
+      </div>
+      <h2 id="contador" aria-live="polite"></h2>
+      <div class="list" id="lista-profissionais"></div>
+    </section>
+
+    <!-- ===== PÁGINA: MEUS PEDIDOS ===== -->
+    <section class="pagina" id="pagina-pedidos" hidden>
+      <h1>Meus pedidos</h1>
+      <div id="lista-pedidos"></div>
+    </section>
+
+    <!-- ===== PÁGINA: SEJA UM PROFISSIONAL ===== -->
+    <section class="pagina" id="pagina-profissional" hidden>
+      <h1>Seja um profissional ISERVICE</h1>
+      <p class="sub">Cadastre-se, receba pedidos de clientes perto de você e fique com 100% do valor combinado. A taxa de 10% é paga pelo cliente.</p>
+      <form class="pro" style="display:block;max-width:520px" onsubmit="cadastrarProfissional(event)">
+        <label for="pn">Nome completo</label>
+        <input id="pn" required>
+        <label for="pc">Categoria</label>
+        <select id="pc">
+          <option>Assistência técnica</option><option>Aulas</option><option>Autos</option><option>Consultoria</option>
+          <option>Design e Tecnologia</option><option>Eventos</option><option>Moda e beleza</option>
+          <option>Reformas e reparos</option><option>Saúde</option><option>Serviços Domésticos</option>
+        </select>
+        <label for="ps">Serviço que você faz</label>
+        <input id="ps" placeholder="Ex.: Eletricista" required>
+        <div class="row">
+          <div><label for="pp">Preço (R$)</label><input id="pp" type="number" min="1" required></div>
+          <div>
+            <label for="pu">Cobrança por</label>
+            <select id="pu"><option>hora</option><option>visita</option><option>diária</option><option>m²</option><option>atendimento</option><option>consulta</option><option>sessão</option><option>projeto</option><option>evento</option></select>
+          </div>
+        </div>
+        <label for="pcity">Bairro</label>
+        <input id="pcity" required>
+        <label for="pbio">Sobre você</label>
+        <textarea id="pbio" rows="3"></textarea>
+        <br><br>
+        <button class="btn" type="submit">Criar meu perfil</button>
+      </form>
+    </section>
+
+    <!-- ===== PÁGINA: CONTATO ===== -->
+    <section class="pagina" id="pagina-contato" hidden>
+      <h1>Fale com a gente</h1>
+      <p class="sub">Dúvidas, sugestões ou problema com um pedido? Respondemos em até 1 dia útil.</p>
+      <div class="how">
+        <div><b>Como pago?</b>O total aparece antes de você confirmar.</div>
+        <div><b>Posso cancelar?</b>Sim, na aba Pedidos, antes da conclusão.</div>
+        <div><b>Posso confiar?</b>Cada perfil mostra nota e número de serviços feitos.</div>
+      </div>
+      <h2>Envie uma mensagem</h2>
+      <!-- O próprio HTML valida: required, type="email" e minlength -->
+      <form class="pro" style="display:block;max-width:520px" onsubmit="enviarContato(event)">
+        <label for="cn">Nome</label>
+        <input id="cn" autocomplete="name" required>
+        <label for="ce">E-mail</label>
+        <input id="ce" type="email" autocomplete="email" required>
+        <label for="cs">Assunto</label>
+        <select id="cs"><option>Dúvida</option><option>Sugestão</option><option>Problema com pedido</option></select>
+        <label for="cm">Mensagem (mínimo 10 letras)</label>
+        <textarea id="cm" rows="4" minlength="10" required></textarea>
+        <br><br>
+        <button class="btn" type="submit">Enviar mensagem</button>
+      </form>
+    </section>
+
+    <!-- ===== PÁGINA: ACESSIBILIDADE ===== -->
+    <section class="pagina" id="pagina-acessibilidade" hidden>
+      <h1>Acessibilidade</h1>
+      <p class="sub">Ajuste o ISERVICE ao seu jeito. As escolhas ficam salvas neste navegador.</p>
+      <div class="list">
+        <div class="pro" style="display:block"><h3>Aparência</h3><p class="meta">Modo atual: <span id="txt-tema"></span></p><button class="btn sm" onclick="alternarTema()">Alternar claro e escuro</button></div>
+        <div class="pro" style="display:block"><h3>Tamanho do texto</h3><p class="meta">Atual: <span id="txt-fonte"></span></p>
+          <button class="btn sm alt" onclick="mudarFonte(-0.1)" aria-label="Diminuir texto">A−</button>
+          <button class="btn sm alt" onclick="mudarFonte(0)">Padrão</button>
+          <button class="btn sm alt" onclick="mudarFonte(0.1)" aria-label="Aumentar texto">A+</button></div>
+        <div class="pro" style="display:block"><h3>Alto contraste</h3><p class="meta">Deixa textos secundários e bordas na cor principal.</p><button class="btn sm" id="btn-contraste" onclick="alternarContraste()">Ativar</button></div>
+        <div class="pro" style="display:block"><h3>Já incluído no site</h3><p class="meta">Contraste mínimo AA (4,5:1), navegação por teclado com foco visível, link para pular ao conteúdo, rótulos em todos os campos, descrições nas imagens e respeito ao movimento reduzido do sistema.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== PÁGINA: LOGIN E CADASTRO ===== -->
+    <section class="pagina" id="pagina-login" hidden>
+      <!-- Quando o usuário está conectado -->
+      <div id="area-logado" hidden>
+        <h1>Olá, <span id="nome-logado"></span></h1>
+        <p class="lead">Você está conectado ao ISERVICE.</p>
+        <button class="btn" onclick="mostrarPagina('pedidos')">Ver meus pedidos</button>
+        <button class="btn alt" onclick="sair()">Sair</button>
+      </div>
+      <!-- Quando não está conectado -->
+      <div class="lg" id="area-form">
+        <div class="lgl">
+          <h1 id="titulo-login">Entre na sua conta</h1>
+          <ul>
+            <li>Acompanhe seus pedidos em um só lugar</li>
+            <li>Veja o preço total antes de confirmar</li>
+            <li>Contrate profissionais avaliados por outros clientes</li>
+          </ul>
+        </div>
+        <form onsubmit="entrar(event)">
+          <h2 style="margin-top:0" id="subtitulo-login">Entrar</h2>
+          <label for="lu">Usuário</label>
+          <input id="lu" autocomplete="username" minlength="3" required>
+          <label for="lp">Senha</label>
+          <input id="lp" type="password" autocomplete="current-password" minlength="6" required>
+          <div id="campo-confirmar" hidden>
+            <label for="lp2">Confirmar senha</label>
+            <input id="lp2" type="password" autocomplete="new-password">
+          </div>
+          <div class="err" id="erro-login" role="alert"></div>
+          <button class="btn" style="width:100%" type="submit" id="btn-login">Entrar</button>
+          <p class="meta" style="margin-top:14px"><span id="pergunta-login">Ainda não tem conta?</span> <button type="button" class="btn sm alt" id="btn-trocar" onclick="alternarCadastro()">Cadastre-se</button></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="foot">
+    <p>© 2026 ISERVICE. Projeto acadêmico de Desenvolvimento de Interfaces. Os profissionais e avaliações são fictícios.</p>
+    <p>
+      <a href="#" onclick="mostrarPagina('contato'); return false">Contato</a> &nbsp;
+      <a href="#" onclick="mostrarPagina('acessibilidade'); return false">Acessibilidade</a> &nbsp;
+      <a href="#" onclick="mostrarPagina('profissional'); return false">Seja um profissional</a>
+    </p>
+  </footer>
+
+  <!-- ===== JANELA DE CONTRATAÇÃO ===== -->
+  <dialog id="janela-pedido">
+    <div class="av" id="pedido-av" style="float:left;margin-right:12px"></div>
+    <h3 style="margin:0" id="pedido-nome"></h3>
+    <div class="meta" id="pedido-info"></div>
+    <p style="clear:both" class="meta" id="pedido-desc"></p>
+    <div class="row">
+      <div><label for="rd">Dia</label><input id="rd" type="date"></div>
+      <div><label for="rt">Hora</label><input id="rt" type="time" value="09:00"></div>
+    </div>
+    <label for="ra">Endereço</label>
+    <input id="ra" placeholder="Rua, número, bairro">
+    <label for="rm">O que precisa ser feito?</label>
+    <textarea id="rm" rows="2"></textarea>
+    <div class="row">
+      <div><label for="rq">Quantidade (<span id="pedido-unidade"></span>)</label><input id="rq" type="number" min="1" step="1" value="1" oninput="calcularTotal()"></div>
+    </div>
+    <div class="sum" id="pedido-resumo"></div>
+    <div class="err" id="pedido-erro" role="alert"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn alt" onclick="document.getElementById('janela-pedido').close()">Voltar</button>
+      <button class="btn" onclick="enviarPedido()">Confirmar pedido</button>
+    </div>
+  </dialog>
+
+  <!-- ===== AVISO DE COOKIES ===== -->
+  <div class="ck" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+    <span>Este site guarda no seu navegador seus pedidos e preferências de acessibilidade.</span>
+    <button onclick="aceitarCookies()">Permitir</button>
+  </div>
+
+  <!-- dados.js precisa vir antes do script.js -->
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

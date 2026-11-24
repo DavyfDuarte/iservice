@@ -1,0 +1,221 @@
+/* ISERVICE - ESTILOS DO SITE
+   Organização do arquivo:
+   1) Cores e variáveis (modo claro, escuro e alto contraste)
+   2) Base da página, cabeçalho e menu
+   3) Barra de categorias e menu de subcategorias
+   4) Cartões, botões e formulários
+   5) Página inicial (destaque, busca, carrossel, seções)
+   6) Login, cookies, rodapé e telas pequenas
+   7) Páginas e carrossel em HTML */
+
+/* ===== 1. CORES E VARIÁVEIS =====
+   Todas as cores ficam em variáveis (--nome). Para trocar o tema, o site só troca
+   os valores das variáveis: o resto do CSS continua igual. */
+:root {
+  --bg: #fff; /* fundo da página */
+  --surface: #fff; /* cartões, cabeçalho, janelas */
+  --ink: #111; /* texto principal */
+  --muted: #555; /* texto secundário */
+  --brand: #1d4ed8; /* azul: links, botões, foco do teclado */
+  --brand-ink: #fff; /* texto sobre o azul */
+  --accent: #ffd83a; /* amarelo: destaque (só decoração e fundo) */
+  --line: #e2e2e2; /* bordas */
+  --soft: #f5f5f5; /* fundo cinza claro */
+  --danger: #b3261e; /* erros */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); /* respeita o "notch" do celular */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+/* Modo escuro automático: vale quando o sistema está escuro e o usuário não forçou o claro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121416; --surface: #1b1e22; --ink: #f2f2f2; --muted: #b8bec5;
+    --brand: #8ab0ff; --brand-ink: #0b1b3f; --line: #363b41; --soft: #23272c; --danger: #ff8a80;
+    color-scheme: dark;
+  }
+}
+/* Modo escuro escolhido pelo botão "Tema" (o JS coloca data-theme="dark" no html) */
+:root[data-theme="dark"] {
+  --bg: #121416; --surface: #1b1e22; --ink: #f2f2f2; --muted: #b8bec5;
+  --brand: #8ab0ff; --brand-ink: #0b1b3f; --line: #363b41; --soft: #23272c; --danger: #ff8a80;
+  color-scheme: dark;
+}
+/* Alto contraste (aba Acessibilidade): textos e bordas ficam na cor principal */
+:root[data-hc] { --muted: var(--ink); --line: var(--ink); }
+
+/* ===== 2. BASE, CABEÇALHO E MENU ===== */
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; } /* largura inclui borda e espaçamento */
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.5 "Source Sans 3", system-ui, sans-serif; }
+/* Faixa fixa que cobre a área do "notch" do celular */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 10; }
+/* Link "Pular para o conteúdo": só aparece quando recebe foco do teclado */
+.skip { position: absolute; left: 8px; top: -80px; background: var(--brand); color: var(--brand-ink); padding: 10px 16px; border-radius: 6px; z-index: 100; font-weight: 700; }
+.skip:focus { top: calc(8px + env(safe-area-inset-top, 0px)); }
+header { position: relative; z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
+/* Faixa superior com as duas abas de modo (borda amarela embaixo) */
+.top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--accent); padding: 0 16px; gap: 8px; overflow-x: auto; }
+.mini { font-weight: 800; padding: 14px 0; white-space: nowrap; }
+.modes { display: flex; gap: 6px; }
+.modes button { border: 2px solid transparent; border-bottom: 0; background: none; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 15px; padding: 12px 16px; border-radius: 12px 12px 0 0; cursor: pointer; margin-bottom: -2px; white-space: nowrap; }
+/* Aba ativa: borda amarela + sublinhado (o amarelo sozinho não tem contraste suficiente) */
+.modes button[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); text-decoration: underline; text-underline-offset: 6px; }
+/* Logotipo e menu azul */
+.bar { max-width: 1100px; margin: 0 auto; padding: 18px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 32px; letter-spacing: -1px; color: var(--ink); text-decoration: none; }
+.logo span::before { content: ""; display: inline-block; width: 16px; height: 16px; background: var(--accent); border: 3px solid var(--ink); border-radius: 5px; margin-right: 8px; } /* quadradinho amarelo */
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav button { flex: none; border: 0; background: none; color: var(--brand); font-family: inherit; font-weight: 700; font-size: 18px; padding: 8px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+nav button[aria-current="true"] { text-decoration: underline; text-underline-offset: 6px; } /* página atual */
+/* Foco do teclado: contorno azul bem visível (acessibilidade) */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+h1:focus { outline: none; } /* o título recebe foco só para leitores de tela */
+/* Conteúdo principal centralizado */
+main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.08; margin: 8px 0 6px; letter-spacing: -1px; font-weight: 800; } /* clamp: tamanho se adapta à tela */
+h2 { font-size: 20px; margin: 28px 0 12px; }
+.sub { color: var(--muted); margin: 0 0 16px; max-width: 52ch; }
+.search { display: flex; gap: 8px; margin: 16px 0; }
+input, select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100%; }
+
+/* ===== 3. BARRA DE CATEGORIAS E MENU DE SUBCATEGORIAS ===== */
+.cats { display: flex; gap: 4px; overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 4px; margin: 0 0 8px; }
+.cat { flex: 1 0 88px; border: 0; background: none; border-radius: 8px; padding: 8px 4px; color: var(--ink); display: grid; justify-items: center; gap: 4px; cursor: pointer; font-family: inherit; text-align: center; }
+.cat span { font-size: 15px; font-weight: 400; margin: 0; color: var(--muted); }
+.cat:hover, .cat[aria-pressed="true"] { background: var(--soft); border: 0; }
+.cat[aria-pressed="true"] span { color: var(--ink); font-weight: 700; } /* categoria selecionada fica em negrito */
+.cat[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 25%, var(--surface)); } /* menu aberto: fundo amarelo claro */
+.cat:last-child span { font-weight: 700; color: var(--ink); } /* "Preço fechado" em destaque */
+/* O menu flutua sobre a página, logo abaixo da barra */
+.catw { position: relative; }
+.mega { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 0 0 12px 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); padding: 20px; }
+.mega:empty { display: none; } /* sem conteúdo = escondido */
+.megah { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 20px; }
+.megag { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; margin-bottom: 18px; } /* colunas que se ajustam */
+.megag h3 { margin: 0 0 8px; font-size: 20px; }
+.megag ul { list-style: none; margin: 0; padding: 0; }
+.megag li button { background: none; border: 0; color: var(--muted); font: inherit; padding: 6px 0; cursor: pointer; text-align: left; }
+.megag li button:hover { color: var(--brand); text-decoration: underline; }
+
+/* ===== 4. CARTÕES, BOTÕES E FORMULÁRIOS ===== */
+.list { display: grid; gap: 12px; }
+/* Cartão de profissional (também usado nos pedidos e formulários) */
+.pro { display: flex; gap: 14px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; align-items: center; }
+.av { position: relative; overflow: hidden; flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff; } /* avatar com iniciais */
+.av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* foto cobre as iniciais; se falhar, o JS remove a foto */
+.pro .info { flex: 1; min-width: 0; }
+.pro h3 { margin: 0; font-size: 17px; }
+.meta { color: var(--muted); font-size: 14px; }
+.star { color: #8a5a00; font-weight: 600; } /* marrom no claro (amarelo não teria contraste) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .star { color: var(--accent); } }
+:root[data-theme="dark"] .star { color: var(--accent); }
+.price { text-align: right; font-weight: 800; white-space: nowrap; }
+.price small { display: block; font-weight: 400; color: var(--muted); }
+/* Botões (a linha "font: 700 15px inherit" era inválida e foi dividida em três propriedades) */
+.btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 6px; padding: 11px 18px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.btn.alt { background: none; color: var(--ink); border: 1.5px solid var(--line); } /* botão secundário */
+.btn.sm { padding: 7px 12px; font-size: 14px; } /* botão pequeno */
+/* Etiquetas de status do pedido */
+.tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--line); color: var(--ink); }
+.tag.ok { background: var(--brand); color: var(--brand-ink); }
+.tag.wait { background: var(--accent); color: #3a2800; }
+.tag.x { background: none; border: 1.5px solid var(--danger); color: var(--danger); }
+.empty { border: 2px dashed var(--line); border-radius: 14px; padding: 28px; text-align: center; color: var(--muted); } /* "nenhum resultado" */
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; } /* cartões explicativos */
+.how div { background: var(--surface); border-radius: 14px; padding: 14px; border: 1.5px solid var(--line); }
+.how b { display: block; margin-bottom: 2px; }
+/* Janela de contratação */
+dialog { border: 0; border-radius: 18px; padding: 20px; width: min(460px, 94vw); background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: rgba(5, 15, 25, 0.6); } /* fundo escurecido atrás da janela */
+label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+.sum { background: var(--soft); border-radius: 10px; padding: 10px 12px; margin-top: 14px; font-size: 14px; } /* resumo de valores */
+.sum div { display: flex; justify-content: space-between; }
+.sum .t { font-weight: 800; font-size: 16px; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 600; z-index: 50; } /* mensagem rápida */
+.err { color: var(--danger); font-size: 14px; min-height: 20px; } /* mensagem de erro de formulário */
+.back { background: none; border: 0; color: var(--brand); font-family: inherit; font-weight: 700; font-size: 18px; padding: 6px 0; margin-bottom: 8px; cursor: pointer; } /* "Voltar para a página inicial" */
+.back:hover { text-decoration: underline; }
+
+/* ===== 5. PÁGINA INICIAL ===== */
+/* Carrossel de destaques */
+.car { margin: 16px 0; }
+.cc { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+#dots span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--line); margin: 0 3px; border: 1px solid var(--muted); }
+#dots span.on { background: var(--brand); border-color: var(--brand); } /* bolinha do slide atual */
+/* Destaque principal: título à esquerda, imagem à direita */
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: end; min-height: 280px; }
+.hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -1.5px; margin: 40px 0 16px; }
+.lead { font-size: 20px; color: var(--muted); margin: 0 0 24px; }
+.art { position: relative; max-width: 300px; justify-self: center; width: 100%; }
+/* Campo de busca grande e chips de populares */
+.sbox { display: flex; align-items: center; gap: 10px; border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.sbox:focus-within { border-color: var(--brand); } /* borda azul quando o campo está em uso */
+.sbox input { border: 0; padding: 8px; font-size: 20px; background: none; }
+.sbox .x { background: none; border: 0; color: var(--brand); font-size: 20px; cursor: pointer; }
+.pops { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 18px 0; }
+.pops button { border: 1.5px solid var(--line); background: none; color: var(--muted); font-family: inherit; font-size: 18px; padding: 8px 16px; border-radius: 99px; cursor: pointer; }
+/* Seções "O que é o ISERVICE?" e "Pedidos mais frequentes" */
+.about, .freq { margin: 56px 0; }
+.about { text-align: center; }
+.about h2, .freq h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 8px; text-align: center; }
+.about .lead { max-width: 62ch; margin: 0 auto 32px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; } /* três passos lado a lado */
+.step h3 { font-size: 22px; margin: 12px 0 4px; }
+.step p { color: var(--muted); margin: 0 auto; max-width: 30ch; }
+.freq .sub { text-align: center; margin: 0 auto 24px; }
+.frw { display: flex; align-items: center; gap: 12px; }
+/* Faixa rolável de cartões (scroll-snap faz o cartão "encaixar") */
+.rqs { display: flex; gap: 16px; flex: 1; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 20px; scrollbar-width: none; }
+.rqs::-webkit-scrollbar { display: none; }
+.rq { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; display: grid; gap: 6px; align-content: start; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
+.rq svg { width: 56px; height: 56px; }
+.rq h3 { margin: 14px 0 0; font-size: 24px; }
+.rc { color: var(--brand); font-weight: 600; }
+.rr { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.rr b { font-size: 28px; }
+/* Estrelas: um degradê com corte na porcentagem da nota (--p) pinta só parte delas */
+.stars { font-size: 22px; letter-spacing: 2px; background: linear-gradient(90deg, #f2b800 var(--p), var(--line) var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.arw { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--brand); font-size: 26px; line-height: 1; cursor: pointer; } /* setas redondas */
+
+/* ===== 6. LOGIN, COOKIES, RODAPÉ E TELAS PEQUENAS ===== */
+/* Login: painel amarelo à esquerda e formulário à direita */
+.lg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 8px; }
+.lg > div, .lg > form { padding: 36px 32px; } /* o formulário também precisa de espaçamento (antes só o painel amarelo tinha) */
+.lgl { background: var(--accent); color: #111; }
+.lgl h1 { margin-top: 0; }
+.lgl ul { padding-left: 20px; font-size: 19px; }
+/* Aviso de cookies fixo na base da tela */
+.ck { position: fixed; left: 0; right: 0; bottom: 0; background: #f9e867; color: #111; padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 16px; justify-content: space-between; align-items: center; z-index: 40; flex-wrap: wrap; }
+.ck[hidden] { display: none; } /* sem isto o "display:flex" acima impedia o aviso de sumir */
+.ck button { background: #1d4ed8; color: #fff; border: 0; border-radius: 4px; padding: 10px 22px; font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+/* Rodapé */
+.foot { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.foot a { color: var(--brand); font-weight: 600; }
+/* Telas pequenas (celular): tudo vira uma coluna */
+@media (max-width: 520px) {
+  .pro { flex-wrap: wrap; }
+  .price { text-align: left; }
+}
+@media (max-width: 700px) {
+  .hero, .lg { grid-template-columns: 1fr; }
+  .art { max-width: 200px; }
+  .rq { flex-basis: 82%; }
+  .arw { display: none; } /* no celular o carrossel rola com o dedo */
+}
+/* Animação só para quem não pediu "reduzir movimento" */
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: in 0.2s; }
+  @keyframes in { from { opacity: 0; transform: translate(-50%, 8px); } }
+}
+
+/* ===== 7. PÁGINAS E CARROSSEL EM HTML =====
+   O JavaScript só mostra ou esconde as páginas (atributo hidden) e troca a classe "ativo" dos slides. */
+.pagina[hidden] { display: none; }
+.car .slide { display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 32px; border-radius: 12px; color: #111; min-height: 170px; }
+.car .slide.ativo { display: flex; }
+.car .slide h3 { font-size: 28px; margin: 0 0 6px; }
+.car .slide p { margin: 0; color: #222; }
+.car .slide svg { flex: none; width: 110px; height: 110px; }
