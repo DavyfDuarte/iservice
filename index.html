@@ -77,7 +77,7 @@
       <div id="mega" class="mega"></div>
     </div>
 
-    <button class="back" id="btn-voltar" onclick="voltarInicio()" hidden>← Voltar para a página inicial</button>
+    <button class="back" id="btn-voltar" onclick="voltarInicio()">← Voltar para a página inicial</button>
 
     <!-- ===== PÁGINA: INÍCIO ===== -->
     <section class="pagina" id="pagina-inicio">
@@ -167,23 +167,31 @@
     </section>
 
     <!-- ===== PÁGINA: BUSCAR PROFISSIONAIS ===== -->
-    <section class="pagina" id="pagina-busca" hidden>
+    <section class="pagina" id="pagina-busca">
       <h1>Profissionais</h1>
       <div class="search">
         <input id="busca-lista" list="lista-nomes" placeholder="Buscar por nome, serviço ou bairro" aria-label="Buscar" autocomplete="off" oninput="aoDigitar()">
+        <select id="ordem" aria-label="Ordenar por" onchange="mudarOrdem()">
+          <option value="nota">Melhor nota</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+        </select>
+        <button class="btn alt" id="btn-fav-filtro" aria-pressed="false" onclick="alternarSoFavoritos()">♥ Favoritos</button>
       </div>
       <h2 id="contador" aria-live="polite"></h2>
       <div class="list" id="lista-profissionais"></div>
+      <div class="empty" id="vazio-busca" hidden>Nenhum resultado. Tente outra categoria ou limpe a busca.</div>
     </section>
 
     <!-- ===== PÁGINA: MEUS PEDIDOS ===== -->
-    <section class="pagina" id="pagina-pedidos" hidden>
+    <section class="pagina" id="pagina-pedidos">
       <h1>Meus pedidos</h1>
-      <div id="lista-pedidos"></div>
+      <div class="list" id="lista-pedidos"></div>
+      <div class="empty" id="pedidos-vazio">Você ainda não contratou nenhum serviço.<br><br><button class="btn" onclick="mostrarPagina('busca')">Encontrar profissional</button></div>
     </section>
 
     <!-- ===== PÁGINA: SEJA UM PROFISSIONAL ===== -->
-    <section class="pagina" id="pagina-profissional" hidden>
+    <section class="pagina" id="pagina-profissional">
       <h1>Seja um profissional ISERVICE</h1>
       <p class="sub">Cadastre-se, receba pedidos de clientes perto de você e fique com 100% do valor combinado. A taxa de 10% é paga pelo cliente.</p>
       <form class="pro" style="display:block;max-width:520px" onsubmit="cadastrarProfissional(event)">
@@ -214,7 +222,7 @@
     </section>
 
     <!-- ===== PÁGINA: CONTATO ===== -->
-    <section class="pagina" id="pagina-contato" hidden>
+    <section class="pagina" id="pagina-contato">
       <h1>Fale com a gente</h1>
       <p class="sub">Dúvidas, sugestões ou problema com um pedido? Respondemos em até 1 dia útil.</p>
       <div class="how">
@@ -239,7 +247,7 @@
     </section>
 
     <!-- ===== PÁGINA: ACESSIBILIDADE ===== -->
-    <section class="pagina" id="pagina-acessibilidade" hidden>
+    <section class="pagina" id="pagina-acessibilidade">
       <h1>Acessibilidade</h1>
       <p class="sub">Ajuste o ISERVICE ao seu jeito. As escolhas ficam salvas neste navegador.</p>
       <div class="list">
@@ -254,9 +262,9 @@
     </section>
 
     <!-- ===== PÁGINA: LOGIN E CADASTRO ===== -->
-    <section class="pagina" id="pagina-login" hidden>
+    <section class="pagina" id="pagina-login">
       <!-- Quando o usuário está conectado -->
-      <div id="area-logado" hidden>
+      <div id="area-logado">
         <h1>Olá, <span id="nome-logado"></span></h1>
         <p class="lead">Você está conectado ao ISERVICE.</p>
         <button class="btn" onclick="mostrarPagina('pedidos')">Ver meus pedidos</button>
@@ -265,7 +273,7 @@
       <!-- Quando não está conectado -->
       <div class="lg" id="area-form">
         <div class="lgl">
-          <h1 id="titulo-login">Entre na sua conta</h1>
+          <h1><span class="so-entrar">Entre na sua conta</span><span class="so-cadastro">Crie sua conta</span></h1>
           <ul>
             <li>Acompanhe seus pedidos em um só lugar</li>
             <li>Veja o preço total antes de confirmar</li>
@@ -273,18 +281,18 @@
           </ul>
         </div>
         <form onsubmit="entrar(event)">
-          <h2 style="margin-top:0" id="subtitulo-login">Entrar</h2>
+          <h2 style="margin-top:0"><span class="so-entrar">Entrar</span><span class="so-cadastro">Cadastro</span></h2>
           <label for="lu">Usuário</label>
           <input id="lu" autocomplete="username" minlength="3" required>
           <label for="lp">Senha</label>
           <input id="lp" type="password" autocomplete="current-password" minlength="6" required>
-          <div id="campo-confirmar" hidden>
+          <div id="campo-confirmar">
             <label for="lp2">Confirmar senha</label>
             <input id="lp2" type="password" autocomplete="new-password">
           </div>
           <div class="err" id="erro-login" role="alert"></div>
-          <button class="btn" style="width:100%" type="submit" id="btn-login">Entrar</button>
-          <p class="meta" style="margin-top:14px"><span id="pergunta-login">Ainda não tem conta?</span> <button type="button" class="btn sm alt" id="btn-trocar" onclick="alternarCadastro()">Cadastre-se</button></p>
+          <button class="btn" style="width:100%" type="submit"><span class="so-entrar">Entrar</span><span class="so-cadastro">Criar conta</span></button>
+          <p class="meta" style="margin-top:14px"><span class="so-entrar">Ainda não tem conta?</span><span class="so-cadastro">Já tem conta?</span> <button type="button" class="btn sm alt" onclick="alternarCadastro()"><span class="so-entrar">Cadastre-se</span><span class="so-cadastro">Entrar</span></button></p>
         </form>
       </div>
     </section>
@@ -320,7 +328,7 @@
     <div class="sum" id="pedido-resumo"></div>
     <div class="err" id="pedido-erro" role="alert"></div>
     <div class="row" style="margin-top:8px">
-      <button class="btn alt" onclick="document.getElementById('janela-pedido').close()">Voltar</button>
+      <form method="dialog" style="flex:1"><button class="btn alt" style="width:100%">Voltar</button></form>
       <button class="btn" onclick="enviarPedido()">Confirmar pedido</button>
     </div>
   </dialog>
@@ -330,6 +338,27 @@
     <span>Este site guarda no seu navegador seus pedidos e preferências de acessibilidade.</span>
     <button onclick="aceitarCookies()">Permitir</button>
   </div>
+
+  <!-- ===== MODELOS (templates): o JavaScript copia estes desenhos e só preenche os textos ===== -->
+  <template id="tpl-cartao">
+    <div class="pro">
+      <div class="av"><span class="ini"></span></div>
+      <div class="info"><h3></h3><div class="meta serv"></div><div class="meta"><span class="star"></span> (<span class="qtd"></span> serviços)</div></div>
+      <div class="price"><span class="valor"></span><small class="un"></small></div>
+      <button class="favbtn" aria-pressed="false"></button>
+      <button class="btn contratar">Contratar</button>
+    </div>
+  </template>
+  <template id="tpl-pedido">
+    <div class="pro" style="flex-wrap:wrap">
+      <div class="info"><h3></h3><div class="meta quando"></div><div class="meta desc"></div></div>
+      <div class="price"><span class="total"></span><small><span class="tag"></span></small></div>
+      <div style="width:100%;display:flex;gap:8px">
+        <button class="btn sm concluir">Marcar como concluído</button>
+        <button class="btn sm alt cancelar">Cancelar</button>
+      </div>
+    </div>
+  </template>
 
   <!-- dados.js precisa vir antes do script.js -->
   <script src="dados.js"></script>
