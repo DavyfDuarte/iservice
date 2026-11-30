@@ -14,6 +14,9 @@ let paginaAtual = "inicio"; // página que está aparecendo
 let categoria = ""; // categoria escolhida no filtro
 let busca = ""; // texto da busca
 let modo = "todos"; // "todos" ou "fixo" (só preço fechado)
+let ordem = "nota"; // "nota", "menor" ou "maior" (ordem da lista)
+let soFav = false; // true = mostra só os favoritos
+let favoritos = []; // ids dos profissionais favoritos
 let usuario = ""; // nome de quem está conectado
 let cadastro = false; // true = a tela de login está no modo cadastro
 let pedidos = []; // pedidos feitos
@@ -80,13 +83,9 @@ function aviso(mensagem) {
 
 /* Mostra uma página (inicio, busca, pedidos, profissional, contato, acessibilidade ou login) */
 function mostrarPagina(nome) {
-  let paginas = document.querySelectorAll(".pagina");
-  for (let i = 0; i < paginas.length; i++) {
-    paginas[i].hidden = paginas[i].id !== "pagina-" + nome; // esconde todas, menos a escolhida
-  }
+  document.body.dataset.pagina = nome; // o CSS mostra só a página escolhida (veja body[data-pagina] no style.css)
   paginaAtual = nome;
   fecharMenu();
-  pegar("btn-voltar").hidden = nome === "inicio"; // botão voltar só fora do início
 
   // Cada página precisa preparar o seu conteúdo antes de aparecer
   if (nome === "inicio") mostrarDestaques();
@@ -132,6 +131,7 @@ function voltarInicio() {
   categoria = "";
   busca = "";
   modo = "todos";
+  soFav = false;
   pegar("busca-inicio").value = "";
   mostrarPagina("inicio");
 }
@@ -144,7 +144,7 @@ function irParaComo() {
 
 /* ===== 3. FILTRO E LISTA DE PROFISSIONAIS ===== */
 
-/* Devolve só os profissionais que combinam com categoria, modo e busca */
+/* Devolve só os profissionais que combinam com categoria, modo, favoritos e busca */
 function filtrar() {
   let texto = normalizar(busca);
   let lista = [];
@@ -152,56 +152,82 @@ function filtrar() {
     let p = PROFISSIONAIS[i];
     let combinaCategoria = categoria === "" || p.c === categoria;
     let combinaModo = modo === "todos" || UNIDADES_FIXAS.includes(p.u);
+    let combinaFav = !soFav || favoritos.includes(p.id);
     let todoTexto = normalizar(p.n + " " + p.s + " " + p.c + " " + p.city + " " + p.b);
-    if (combinaCategoria && combinaModo && todoTexto.includes(texto)) {
+    if (combinaCategoria && combinaModo && combinaFav && todoTexto.includes(texto)) {
       lista.push(p);
     }
   }
-  // Ordena pela nota (maior primeiro)
+  // Ordena pela opção escolhida (padrão: nota, maior primeiro)
   lista.sort(function (a, b) {
+    if (ordem === "menor") return a.p - b.p;
+    if (ordem === "maior") return b.p - a.p;
     return b.r - a.r;
   });
   return lista;
 }
 
-/* Monta o HTML do cartão de um profissional */
+/* Monta o cartão de um profissional a partir do <template id="tpl-cartao"> do index.html.
+   O desenho do cartão fica no HTML; aqui só preenchemos os textos. */
 function criarCartao(p) {
+  let c = pegar("tpl-cartao").content.cloneNode(true);
+  let av = c.querySelector(".av");
+  av.style.background = corAvatar(p.n);
+  c.querySelector(".ini").textContent = iniciais(p.n);
   // Se a foto não carregar, ela é removida e as iniciais continuam aparecendo
-  let foto = p.foto ? '<img src="' + escapar(p.foto) + '" alt="" onerror="this.remove()">' : "";
-  let html = '<div class="pro">';
-  html += '<div class="av" style="background:' + corAvatar(p.n) + '">' + escapar(iniciais(p.n)) + foto + "</div>";
-  html += '<div class="info"><h3>' + escapar(p.n) + "</h3>";
-  html += '<div class="meta">' + escapar(p.s) + " · " + escapar(p.city) + "</div>";
-  html += '<div class="meta"><span class="star">★ ' + p.r.toFixed(1) + "</span> (" + p.j + " serviços)</div></div>";
-  html += '<div class="price">' + moeda(p.p) + "<small>por " + escapar(p.u) + "</small></div>";
-  html += '<button class="btn" onclick="abrirPedido(' + p.id + ')">Contratar</button>';
-  html += "</div>";
-  return html;
+  if (p.foto) {
+    let img = document.createElement("img");
+    img.src = p.foto;
+    img.alt = "";
+    img.onerror = function () {
+      img.remove();
+    };
+    av.appendChild(img);
+  }
+  c.querySelector("h3").textContent = p.n;
+  c.querySelector(".serv").textContent = p.s + " \u00b7 " + p.city;
+  c.querySelector(".star").textContent = "\u2605 " + p.r.toFixed(1);
+  c.querySelector(".qtd").textContent = p.j;
+  c.querySelector(".valor").textContent = moeda(p.p);
+  c.querySelector(".un").textContent = "por " + p.u;
+  let eFav = favoritos.includes(p.id);
+  let fav = c.querySelector(".favbtn");
+  fav.setAttribute("aria-pressed", eFav);
+  fav.setAttribute("aria-label", "Favoritar " + p.n);
+  fav.textContent = eFav ? "\u2665" : "\u2661";
+  fav.onclick = function () {
+    alternarFavorito(p.id);
+  };
+  c.querySelector(".contratar").onclick = function () {
+    abrirPedido(p.id);
+  };
+  return c;
 }
 
 /* Preenche a lista da página de busca */
 function mostrarProfissionais() {
   let lista = filtrar();
-  let html = "";
+  let caixa = pegar("lista-profissionais");
+  caixa.replaceChildren();
   for (let i = 0; i < lista.length; i++) {
-    html += criarCartao(lista[i]);
+    caixa.appendChild(criarCartao(lista[i]));
   }
-  if (lista.length === 0) {
-    html = '<div class="empty">Nenhum resultado. Tente outra categoria ou limpe a busca.</div>';
-  }
-  pegar("lista-profissionais").innerHTML = html;
+  pegar("vazio-busca").hidden = lista.length > 0; // a mensagem "Nenhum resultado" já está escrita no HTML
   pegar("contador").textContent = lista.length + (lista.length === 1 ? " profissional encontrado" : " profissionais encontrados");
-  pegar("busca-lista").value = busca;
+  // Só reescreve o campo se o valor for diferente (assim o cursor não pula enquanto a pessoa digita)
+  if (pegar("busca-lista").value !== busca) pegar("busca-lista").value = busca;
+  pegar("ordem").value = ordem;
+  pegar("btn-fav-filtro").setAttribute("aria-pressed", soFav);
 }
 
 /* Preenche "Mais bem avaliados" na página inicial (3 melhores notas) */
 function mostrarDestaques() {
   let lista = filtrar();
-  let html = "";
+  let caixa = pegar("lista-destaque");
+  caixa.replaceChildren();
   for (let i = 0; i < lista.length && i < 3; i++) {
-    html += criarCartao(lista[i]);
+    caixa.appendChild(criarCartao(lista[i]));
   }
-  pegar("lista-destaque").innerHTML = html;
 }
 
 /* Coloca os nomes dos profissionais na lista de sugestões do campo de busca (<datalist>) */
@@ -227,6 +253,28 @@ function aoDigitar() {
   busca = pegar("busca-lista").value;
   mostrarProfissionais();
   pegar("busca-lista").focus();
+}
+
+/* Muda a ordem da lista (melhor nota, menor preço, maior preço) */
+function mudarOrdem() {
+  ordem = pegar("ordem").value;
+  mostrarProfissionais();
+}
+
+/* Liga ou desliga o filtro "só favoritos" */
+function alternarSoFavoritos() {
+  soFav = !soFav;
+  mostrarProfissionais();
+}
+
+/* Marca ou desmarca um profissional como favorito (fica salvo no navegador) */
+function alternarFavorito(id) {
+  let pos = favoritos.indexOf(id);
+  if (pos === -1) favoritos.push(id);
+  else favoritos.splice(pos, 1);
+  localStorage.setItem("iservice-fav", JSON.stringify(favoritos));
+  if (paginaAtual === "busca") mostrarProfissionais();
+  else mostrarDestaques();
 }
 
 /* Botões de buscas populares */
@@ -454,28 +502,36 @@ function salvarPedidos() {
   localStorage.setItem("iservice-pedidos", JSON.stringify(pedidos));
 }
 
-/* Mostra a lista de pedidos */
+/* Mostra a lista de pedidos (o desenho do pedido está no <template id="tpl-pedido">) */
 function mostrarPedidos() {
-  if (pedidos.length === 0) {
-    pegar("lista-pedidos").innerHTML = '<div class="empty">Você ainda não contratou nenhum serviço.<br><br><button class="btn" onclick="mostrarPagina(\'busca\')">Encontrar profissional</button></div>';
-    return;
-  }
+  let caixa = pegar("lista-pedidos");
+  caixa.replaceChildren();
+  pegar("pedidos-vazio").hidden = pedidos.length > 0; // a mensagem "nenhum pedido" já está no HTML
   let textos = { aguardando: "Aguardando confirmação", confirmado: "Confirmado", concluido: "Concluído", cancelado: "Cancelado" };
   let classes = { aguardando: "wait", confirmado: "ok", concluido: "", cancelado: "x" };
-  let html = '<div class="list">';
   for (let i = 0; i < pedidos.length; i++) {
     let x = pedidos[i];
-    html += '<div class="pro" style="flex-wrap:wrap"><div class="info"><h3>' + escapar(x.c) + " com " + escapar(x.n) + "</h3>";
-    html += '<div class="meta">' + escapar(x.d) + " às " + escapar(x.t) + " · " + escapar(x.a) + "</div>";
-    if (x.desc !== "") html += '<div class="meta">“' + escapar(x.desc) + "”</div>";
-    html += '</div><div class="price">' + moeda(x.total) + '<small><span class="tag ' + classes[x.s] + '">' + textos[x.s] + "</span></small></div>";
-    html += '<div style="width:100%;display:flex;gap:8px">';
-    if (x.s === "confirmado") html += '<button class="btn sm" onclick="mudarStatus(' + i + ", 'concluido')\">Marcar como concluído</button>";
-    if (x.s === "aguardando" || x.s === "confirmado") html += '<button class="btn sm alt" onclick="mudarStatus(' + i + ", 'cancelado')\">Cancelar</button>";
-    html += "</div></div>";
+    let c = pegar("tpl-pedido").content.cloneNode(true);
+    c.querySelector("h3").textContent = x.c + " com " + x.n;
+    c.querySelector(".quando").textContent = x.d + " \u00e0s " + x.t + " \u00b7 " + x.a;
+    c.querySelector(".desc").textContent = "\u201c" + x.desc + "\u201d";
+    c.querySelector(".desc").hidden = x.desc === "";
+    c.querySelector(".total").textContent = moeda(x.total);
+    let tag = c.querySelector(".tag");
+    tag.textContent = textos[x.s];
+    if (classes[x.s] !== "") tag.classList.add(classes[x.s]);
+    let concluir = c.querySelector(".concluir");
+    let cancelar = c.querySelector(".cancelar");
+    concluir.hidden = x.s !== "confirmado";
+    cancelar.hidden = x.s !== "aguardando" && x.s !== "confirmado";
+    concluir.onclick = function () {
+      mudarStatus(i, "concluido");
+    };
+    cancelar.onclick = function () {
+      mudarStatus(i, "cancelado");
+    };
+    caixa.appendChild(c);
   }
-  html += "</div>";
-  pegar("lista-pedidos").innerHTML = html;
 }
 
 /* Muda o status de um pedido (concluir ou cancelar) */
@@ -604,17 +660,14 @@ function alternarCadastro() {
   atualizarLogin();
 }
 
-/* Mostra a tela certa: formulário ou "você está conectado" */
+/* Marca o modo da tela (entrar/cadastro) e se há alguém conectado.
+   Os textos dos dois modos já estão no HTML; o CSS mostra os certos (veja #pagina-login no style.css). */
 function atualizarLogin() {
-  pegar("area-logado").hidden = usuario === "";
-  pegar("area-form").hidden = usuario !== "";
+  let pagina = pegar("pagina-login");
+  pagina.dataset.modo = cadastro ? "cadastro" : "entrar";
+  if (usuario !== "") pagina.dataset.logado = "1";
+  else delete pagina.dataset.logado;
   pegar("nome-logado").textContent = usuario;
-  pegar("titulo-login").textContent = cadastro ? "Crie sua conta" : "Entre na sua conta";
-  pegar("subtitulo-login").textContent = cadastro ? "Cadastro" : "Entrar";
-  pegar("btn-login").textContent = cadastro ? "Criar conta" : "Entrar";
-  pegar("pergunta-login").textContent = cadastro ? "Já tem conta?" : "Ainda não tem conta?";
-  pegar("btn-trocar").textContent = cadastro ? "Entrar" : "Cadastre-se";
-  pegar("campo-confirmar").hidden = !cadastro;
   pegar("lp2").required = cadastro;
 }
 
@@ -680,6 +733,7 @@ try {
     if (pedidos[i].s === "aguardando") pedidos[i].s = "confirmado"; // pedido antigo já foi confirmado
   }
   usuario = localStorage.getItem("iservice-sessao") || "";
+  favoritos = JSON.parse(localStorage.getItem("iservice-fav") || "[]");
   let salvo = JSON.parse(localStorage.getItem("iservice-acess") || "{}");
   if (salvo.tema !== undefined) tema = salvo.tema;
   if (salvo.fonte !== undefined) fonte = salvo.fonte;
