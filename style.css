@@ -58,7 +58,7 @@ header { position: relative; z-index: 9; background: var(--surface); border-bott
 .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--accent); padding: 0 16px; gap: 8px; overflow-x: auto; }
 .mini { font-weight: 800; padding: 14px 0; white-space: nowrap; }
 .modes { display: flex; gap: 6px; }
-.modes button { border: 2px solid transparent; border-bottom: 0; background: none; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 15px; padding: 12px 16px; border-radius: 12px 12px 0 0; cursor: pointer; margin-bottom: -2px; white-space: nowrap; }
+.modes button { border: 2px solid transparent; border-bottom: 0; background: none; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 15px; padding: 12px 16px; min-height: 44px; border-radius: 12px 12px 0 0; cursor: pointer; margin-bottom: -2px; white-space: nowrap; }
 /* Aba ativa: borda amarela + sublinhado (o amarelo sozinho não tem contraste suficiente) */
 .modes button[aria-pressed="true"] { border-color: var(--accent); background: var(--surface); text-decoration: underline; text-underline-offset: 6px; }
 /* Logotipo e menu azul */
@@ -77,16 +77,18 @@ h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.08; margin: 8px 0 6px; le
 h2 { font-size: 20px; margin: 28px 0 12px; }
 .sub { color: var(--muted); margin: 0 0 16px; max-width: 52ch; }
 .search { display: flex; gap: 8px; margin: 16px 0; }
+.search select { width: auto; max-width: 190px; flex: none; } /* seletor de ordem ao lado da busca */
 input, select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100%; }
 
 /* ===== 3. BARRA DE CATEGORIAS E MENU DE SUBCATEGORIAS ===== */
 .cats { display: flex; gap: 4px; overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 4px; margin: 0 0 8px; }
-.cat { flex: 1 0 88px; border: 0; background: none; border-radius: 8px; padding: 8px 4px; color: var(--ink); display: grid; justify-items: center; gap: 4px; cursor: pointer; font-family: inherit; text-align: center; }
+.cat { flex: 1 0 104px; border: 0; background: none; border-radius: 8px; padding: 8px 4px; color: var(--ink); display: grid; justify-items: center; gap: 4px; cursor: pointer; font-family: inherit; text-align: center; }
 .cat span { font-size: 15px; font-weight: 400; margin: 0; color: var(--muted); }
 .cat:hover, .cat[aria-pressed="true"] { background: var(--soft); border: 0; }
 .cat[aria-pressed="true"] span { color: var(--ink); font-weight: 700; } /* categoria selecionada fica em negrito */
 .cat[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 25%, var(--surface)); } /* menu aberto: fundo amarelo claro */
 .cat:last-child span { font-weight: 700; color: var(--ink); } /* "Preço fechado" em destaque */
+.cat svg { width: 60px; height: 60px; } /* ícones das categorias maiores */
 /* O menu flutua sobre a página, logo abaixo da barra */
 .catw { position: relative; }
 .mega { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 0 0 12px 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); padding: 20px; }
@@ -115,7 +117,11 @@ input, select, textarea { font: inherit; color: var(--ink); background: var(--su
 /* Botões (a linha "font: 700 15px inherit" era inválida e foi dividida em três propriedades) */
 .btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 6px; padding: 11px 18px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
 .btn.alt { background: none; color: var(--ink); border: 1.5px solid var(--line); } /* botão secundário */
+.btn.alt[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); font-weight: 800; } /* filtro ligado (ex.: Favoritos) */
 .btn.sm { padding: 7px 12px; font-size: 14px; } /* botão pequeno */
+/* Botão de favorito (coração) no cartão do profissional */
+.favbtn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: none; color: var(--brand); font-size: 20px; line-height: 1; cursor: pointer; }
+.favbtn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 /* Etiquetas de status do pedido */
 .tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--line); color: var(--ink); }
 .tag.ok { background: var(--brand); color: var(--brand-ink); }
@@ -177,7 +183,7 @@ label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
 .rr { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
 .rr b { font-size: 28px; }
 /* Estrelas: um degradê com corte na porcentagem da nota (--p) pinta só parte delas */
-.stars { font-size: 22px; letter-spacing: 2px; background: linear-gradient(90deg, #f2b800 var(--p), var(--line) var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stars { font-size: 22px; letter-spacing: 2px; background: linear-gradient(90deg, #c98f00 var(--p), var(--line) var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .arw { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--brand); font-size: 26px; line-height: 1; cursor: pointer; } /* setas redondas */
 
 /* ===== 6. LOGIN, COOKIES, RODAPÉ E TELAS PEQUENAS ===== */
@@ -198,6 +204,8 @@ label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
 @media (max-width: 520px) {
   .pro { flex-wrap: wrap; }
   .price { text-align: left; }
+  .search { flex-wrap: wrap; }
+  .search select { max-width: none; flex: 1; }
 }
 @media (max-width: 700px) {
   .hero, .lg { grid-template-columns: 1fr; }
@@ -213,9 +221,26 @@ label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
 
 /* ===== 7. PÁGINAS E CARROSSEL EM HTML =====
    O JavaScript só mostra ou esconde as páginas (atributo hidden) e troca a classe "ativo" dos slides. */
-.pagina[hidden] { display: none; }
+/* Páginas: o JS só coloca o nome da página em <body data-pagina="...">; o CSS decide qual seção aparece */
+.pagina { display: none; }
+body[data-pagina="inicio"] #pagina-inicio, body[data-pagina="busca"] #pagina-busca, body[data-pagina="pedidos"] #pagina-pedidos,
+body[data-pagina="profissional"] #pagina-profissional, body[data-pagina="contato"] #pagina-contato,
+body[data-pagina="acessibilidade"] #pagina-acessibilidade, body[data-pagina="login"] #pagina-login { display: block; }
+/* Sem a barra de ícones no login e em "Seja um profissional"; botão "Voltar" só fora do início */
+body[data-pagina="login"] .catw, body[data-pagina="profissional"] .catw, body[data-pagina="inicio"] .back { display: none; }
+/* Login: os textos dos dois modos estão no HTML; aqui escolhemos quais aparecem */
+#pagina-login .so-cadastro, #campo-confirmar, #area-logado { display: none; }
+#pagina-login[data-modo="cadastro"] .so-cadastro { display: inline; }
+#pagina-login[data-modo="cadastro"] .so-entrar { display: none; }
+#pagina-login[data-modo="cadastro"] #campo-confirmar { display: block; }
+#pagina-login[data-logado] #area-logado { display: block; }
+#pagina-login[data-logado] #area-form { display: none; }
 .car .slide { display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 32px; border-radius: 12px; color: #111; min-height: 170px; }
 .car .slide.ativo { display: flex; }
 .car .slide h3 { font-size: 28px; margin: 0 0 6px; }
 .car .slide p { margin: 0; color: #222; }
 .car .slide svg { flex: none; width: 110px; height: 110px; }
+/* Página "Seja um profissional": título, texto e formulário centralizados */
+#pagina-profissional { text-align: center; }
+#pagina-profissional .sub { margin: 0 auto 20px; }
+#pagina-profissional form.pro { margin: 0 auto; text-align: left; }
