@@ -41,12 +41,11 @@
   --brand: #8ab0ff; --brand-ink: #0b1b3f; --line: #363b41; --soft: #23272c; --danger: #ff8a80;
   color-scheme: dark;
 }
-/* Alto contraste (aba Acessibilidade): textos e bordas ficam na cor principal.
-   Vem depois dos temas de propósito: com a mesma força, a regra que vem por último vence. */
+/* Alto contraste (aba Acessibilidade): textos e bordas ficam na cor principal */
 :root[data-hc] { --muted: var(--ink); --line: var(--ink); }
 
 /* ===== 2. BASE, CABEÇALHO E MENU ===== */
-html { background: var(--bg); scroll-padding-top: env(safe-area-inset-top, 0px); } /* fundo também no html: cobre a área do notch e o "puxão" da rolagem no tema escolhido */
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 * { box-sizing: border-box; } /* largura inclui borda e espaçamento */
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.5 "Source Sans 3", system-ui, sans-serif; }
 /* Faixa fixa que cobre a área do "notch" do celular */
@@ -83,7 +82,7 @@ input, select, textarea { font: inherit; color: var(--ink); background: var(--su
 
 /* ===== 3. BARRA DE CATEGORIAS E MENU DE SUBCATEGORIAS ===== */
 .cats { display: flex; gap: 4px; overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 4px; margin: 0 0 8px; }
-.cat { flex: 1 0 104px; border: 0; background: none; border-radius: 8px; padding: 8px 4px; color: var(--ink); display: grid; justify-items: center; gap: 4px; cursor: pointer; font-family: inherit; text-align: center; }
+.cat { flex: 1 0 84px; min-width: 0; border: 0; background: none; border-radius: 8px; padding: 8px 4px; color: var(--ink); display: grid; justify-items: center; gap: 4px; cursor: pointer; font-family: inherit; text-align: center; }
 .cat span { font-size: 15px; font-weight: 400; margin: 0; color: var(--muted); }
 .cat:hover, .cat[aria-pressed="true"] { background: var(--soft); border: 0; }
 .cat[aria-pressed="true"] span { color: var(--ink); font-weight: 700; } /* categoria selecionada fica em negrito */
@@ -115,7 +114,7 @@ input, select, textarea { font: inherit; color: var(--ink); background: var(--su
 :root[data-theme="dark"] .star { color: var(--accent); }
 .price { text-align: right; font-weight: 800; white-space: nowrap; }
 .price small { display: block; font-weight: 400; color: var(--muted); }
-/* Botões */
+/* Botões (a linha "font: 700 15px inherit" era inválida e foi dividida em três propriedades) */
 .btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 6px; padding: 11px 18px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
 .btn.alt { background: none; color: var(--ink); border: 1.5px solid var(--line); } /* botão secundário */
 .btn.alt[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); font-weight: 800; } /* filtro ligado (ex.: Favoritos) */
@@ -244,4 +243,4 @@ body[data-pagina="login"] .catw, body[data-pagina="profissional"] .catw, body[da
 /* Página "Seja um profissional": título, texto e formulário centralizados */
 #pagina-profissional { text-align: center; }
 #pagina-profissional .sub { margin: 0 auto 20px; }
-#pagina-profissional form.pro { margin: 0 auto; max-width: 520px; text-align: left; } /* a regra estava cortada sem fechar "}"; max-width e text-align são a continuação mais provável */
+#pagina-profissional form.pro { margin: 0 auto; text-align: left; }
