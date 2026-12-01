@@ -29,7 +29,12 @@ function pegar(id) {
 
 /* Troca símbolos especiais do texto digitado (evita que vire código HTML) */
 function escapar(texto) {
-  return String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 /* Tira acentos e deixa em minúsculas (assim "psicologo" acha "Psicólogo") */
@@ -47,7 +52,7 @@ function iniciais(nome) {
   let partes = nome.trim().split(/\s+/); // /\s+/ aceita espaços duplicados
   let resultado = "";
   for (let i = 0; i < partes.length && i < 2; i++) {
-    resultado += partes[i][0];
+    if (partes[i] !== "") resultado += partes[i][0]; // nome vazio daria "undefined"
   }
   return resultado.toUpperCase();
 }
@@ -143,24 +148,27 @@ function irParaComo() {
 
 /* ===== 3. FILTRO E LISTA DE PROFISSIONAIS ===== */
 
-/* Devolve só os profissionais que combinam com categoria, modo, favoritos e busca */
-function filtrar() {
-  let texto = normalizar(busca);
+/* Devolve só os profissionais que combinam com categoria, modo, favoritos e busca.
+   Com paraDestaque = true (página inicial), ignora busca, categoria e favoritos
+   e sempre ordena pela nota — assim "Mais bem avaliados" não muda com a ordem da busca. */
+function filtrar(paraDestaque) {
+  let texto = paraDestaque ? "" : normalizar(busca).trim(); // espaços sozinhos não filtram nada
   let lista = [];
   for (let i = 0; i < PROFISSIONAIS.length; i++) {
     let p = PROFISSIONAIS[i];
-    let combinaCategoria = categoria === "" || p.c === categoria;
+    let combinaCategoria = paraDestaque || categoria === "" || p.c === categoria;
     let combinaModo = modo === "todos" || UNIDADES_FIXAS.includes(p.u);
-    let combinaFav = !soFav || favoritos.includes(p.id);
+    let combinaFav = paraDestaque || !soFav || favoritos.includes(p.id);
     let todoTexto = normalizar(p.n + " " + p.s + " " + p.c + " " + p.city + " " + p.b);
     if (combinaCategoria && combinaModo && combinaFav && todoTexto.includes(texto)) {
       lista.push(p);
     }
   }
   // Ordena pela opção escolhida (padrão: nota, maior primeiro)
+  let ordemUsada = paraDestaque ? "nota" : ordem;
   lista.sort(function (a, b) {
-    if (ordem === "menor") return a.p - b.p;
-    if (ordem === "maior") return b.p - a.p;
+    if (ordemUsada === "menor") return a.p - b.p;
+    if (ordemUsada === "maior") return b.p - a.p;
     return b.r - a.r;
   });
   return lista;
@@ -205,7 +213,7 @@ function criarCartao(p) {
 
 /* Preenche a lista da página de busca */
 function mostrarProfissionais() {
-  let lista = filtrar();
+  let lista = filtrar(false);
   let caixa = pegar("lista-profissionais");
   caixa.replaceChildren();
   for (let i = 0; i < lista.length; i++) {
@@ -221,7 +229,7 @@ function mostrarProfissionais() {
 
 /* Preenche "Mais bem avaliados" na página inicial (3 melhores notas) */
 function mostrarDestaques() {
-  let lista = filtrar();
+  let lista = filtrar(true);
   let caixa = pegar("lista-destaque");
   caixa.replaceChildren();
   for (let i = 0; i < lista.length && i < 3; i++) {
@@ -251,7 +259,6 @@ function buscarDaHome() {
 function aoDigitar() {
   busca = pegar("busca-lista").value;
   mostrarProfissionais();
-  pegar("busca-lista").focus();
 }
 
 /* Muda a ordem da lista (melhor nota, menor preço, maior preço) */
@@ -271,7 +278,12 @@ function alternarFavorito(id) {
   let pos = favoritos.indexOf(id);
   if (pos === -1) favoritos.push(id);
   else favoritos.splice(pos, 1);
-  localStorage.setItem("iservice-fav", JSON.stringify(favoritos));
+  // O localStorage pode falhar (modo privado, armazenamento cheio): o site continua funcionando
+  try {
+    localStorage.setItem("iservice-fav", JSON.stringify(favoritos));
+  } catch (erro) {
+    aviso("Não foi possível salvar os favoritos neste navegador.");
+  }
   if (paginaAtual === "busca") mostrarProfissionais();
   else mostrarDestaques();
 }
@@ -330,9 +342,12 @@ pegar("mega").addEventListener("click", function (e) {
   else if (cat) escolherCategoria(cat.dataset.cat);
 });
 
-/* Clique na categoria: abre o menu (no celular não existe "passar o mouse") */
+/* Clique na categoria: abre o menu (no celular não existe "passar o mouse").
+   Clicar de novo na mesma categoria fecha o menu. */
 function clicarCategoria(nome) {
-  abrirMenu(nome);
+  let aberta = document.querySelector('.cat[aria-expanded="true"]');
+  if (aberta && aberta.dataset.c === nome) fecharMenu();
+  else abrirMenu(nome);
 }
 
 /* Filtra por uma categoria inteira */
@@ -383,10 +398,10 @@ function moverSlide(passo) {
   let bolinhas = document.querySelectorAll("#dots span");
   if (slides.length === 0) return; // carrossel não está na tela
   slides[slideAtual].classList.remove("ativo");
-  bolinhas[slideAtual].classList.remove("on");
+  if (bolinhas[slideAtual]) bolinhas[slideAtual].classList.remove("on");
   slideAtual = (slideAtual + passo + slides.length) % slides.length;
   slides[slideAtual].classList.add("ativo");
-  bolinhas[slideAtual].classList.add("on");
+  if (bolinhas[slideAtual]) bolinhas[slideAtual].classList.add("on");
 }
 
 function pausarSlide() {
@@ -394,9 +409,9 @@ function pausarSlide() {
   pegar("btn-pausar").textContent = pausado ? "▶ Retomar" : "⏸ Pausar";
 }
 
-/* Troca sozinho a cada 5 segundos, se não estiver pausado */
+/* Troca sozinho a cada 5 segundos, se não estiver pausado e se a página inicial estiver aberta */
 setInterval(function () {
-  if (!pausado) moverSlide(1);
+  if (!pausado && paginaAtual === "inicio") moverSlide(1);
 }, 5000);
 
 /* Setas do carrossel "Pedidos mais frequentes" */
