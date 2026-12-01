@@ -23,6 +23,15 @@ let pedidos = []; // pedidos feitos
 let profissionalAtual = null; // profissional que está na janela de contratação
 let siteIniciado = false; // vira true depois da primeira página (evita foco no título ao abrir o site)
 
+/* Guarda no navegador sem quebrar o site se o armazenamento estiver bloqueado (aba privada, por exemplo) */
+function guardar(chave, valor) {
+  try {
+    localStorage.setItem(chave, valor);
+  } catch (erro) {
+    // sem armazenamento: o site continua funcionando, só não lembra da escolha
+  }
+}
+
 /* Atalho para pegar um elemento do HTML pelo id */
 function pegar(id) {
   return document.getElementById(id);
@@ -272,7 +281,7 @@ function alternarFavorito(id) {
   let pos = favoritos.indexOf(id);
   if (pos === -1) favoritos.push(id);
   else favoritos.splice(pos, 1);
-  localStorage.setItem("iservice-fav", JSON.stringify(favoritos));
+  guardar("iservice-fav", JSON.stringify(favoritos));
   if (paginaAtual === "busca") mostrarProfissionais();
   else mostrarDestaques();
 }
@@ -499,7 +508,7 @@ function enviarPedido() {
 
 /* Salva os pedidos no navegador */
 function salvarPedidos() {
-  localStorage.setItem("iservice-pedidos", JSON.stringify(pedidos));
+  guardar("iservice-pedidos", JSON.stringify(pedidos));
 }
 
 /* Mostra a lista de pedidos (o desenho do pedido está no <template id="tpl-pedido">) */
@@ -561,7 +570,7 @@ function cadastrarProfissional(evento) {
     novo: true, // marca quem foi cadastrado pelo site (para salvar no navegador)
   });
   // Guarda só os cadastrados pelo site; os do dados.js continuam vindo do arquivo
-  localStorage.setItem("iservice-pros", JSON.stringify(PROFISSIONAIS.filter(function (p) { return p.novo; })));
+  guardar("iservice-pros", JSON.stringify(PROFISSIONAIS.filter(function (p) { return p.novo; })));
   categoria = pegar("pc").value;
   busca = "";
   preencherNomes();
@@ -595,7 +604,7 @@ function aplicarAcessibilidade() {
   if (contraste) html.dataset.hc = "1";
   else delete html.dataset.hc;
   document.body.style.zoom = fonte;
-  localStorage.setItem("iservice-acess", JSON.stringify({ tema: tema, fonte: fonte, contraste: contraste }));
+  guardar("iservice-acess", JSON.stringify({ tema: tema, fonte: fonte, contraste: contraste }));
 }
 
 /* Diz se o tema atual é escuro (escolhido pelo botão ou pelo sistema) */
@@ -650,7 +659,11 @@ async function gerarHash(texto) {
 
 /* Lê os usuários cadastrados: { nome: hashDaSenha } */
 function lerUsuarios() {
-  return JSON.parse(localStorage.getItem("iservice-usuarios") || "{}");
+  try {
+    return JSON.parse(localStorage.getItem("iservice-usuarios") || "{}");
+  } catch (erro) {
+    return {};
+  }
 }
 
 /* Troca a tela entre "Entrar" e "Cadastre-se" */
@@ -696,7 +709,7 @@ async function entrar(evento) {
       return;
     }
     usuarios[nome] = hash;
-    localStorage.setItem("iservice-usuarios", JSON.stringify(usuarios));
+    guardar("iservice-usuarios", JSON.stringify(usuarios));
   } else if (usuarios[nome] !== hash) {
     erro.textContent = "Usuário ou senha incorretos. Se ainda não tem conta, cadastre-se.";
     return;
@@ -704,7 +717,7 @@ async function entrar(evento) {
 
   usuario = nome;
   cadastro = false;
-  localStorage.setItem("iservice-sessao", nome);
+  guardar("iservice-sessao", nome);
   pegar("lp").value = "";
   pegar("lp2").value = "";
   erro.textContent = "";
@@ -715,13 +728,15 @@ async function entrar(evento) {
 /* Desconecta o usuário */
 function sair() {
   usuario = "";
-  localStorage.removeItem("iservice-sessao");
+  try {
+    localStorage.removeItem("iservice-sessao");
+  } catch (erro) {}
   mostrarPagina("inicio");
 }
 
 /* ===== 12. COOKIES ===== */
 function aceitarCookies() {
-  localStorage.setItem("iservice-cookies", "sim");
+  guardar("iservice-cookies", "sim");
   pegar("cookies").hidden = true;
 }
 
