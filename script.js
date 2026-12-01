@@ -1,9 +1,5 @@
-/* ISERVICE - Projeto final de Desenvolvimento de Interfaces
-   Aqui fica só a PARTE QUE SE MEXE: cliques, filtros, pedidos, login e acessibilidade.
-   A estrutura das páginas está no index.html, os dados estão no dados.js
-   e a aparência está no style.css.
+/*
    Não existe servidor: tudo fica salvo no navegador (localStorage).
-
    COMO FUNCIONA:
    - Todas as páginas já estão escritas no index.html (uma <section> para cada).
    - O JavaScript só esconde todas e mostra a página escolhida (função mostrarPagina).
